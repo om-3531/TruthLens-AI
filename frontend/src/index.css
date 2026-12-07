@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --background: 210 25% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 221 83% 48%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 25% 93%;
+    --secondary-foreground: 222 47% 15%;
+    --muted: 210 22% 94%;
+    --muted-foreground: 215 18% 42%;
+    --accent: 210 28% 92%;
+    --accent-foreground: 222 47% 15%;
+    --destructive: 0 74% 48%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 22% 86%;
+    --input: 214 22% 76%;
+    --ring: 221 83% 48%;
+    --radius: 0.625rem;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 222 36% 8%;
+    --foreground: 210 35% 96%;
+    --card: 222 32% 11%;
+    --card-foreground: 210 35% 96%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 26% 17%;
+    --secondary-foreground: 210 35% 94%;
+    --muted: 217 26% 16%;
+    --muted-foreground: 215 20% 68%;
+    --accent: 217 26% 19%;
+    --accent-foreground: 210 35% 96%;
+    --destructive: 0 72% 54%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 24% 21%;
+    --input: 217 24% 28%;
+    --ring: 217 91% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+progress.truthlens-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  border-radius: 9999px;
+  background: hsl(var(--muted));
+  height: 0.5rem;
+  width: 100%;
+}
+
+progress.truthlens-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.truthlens-progress::-webkit-progress-value {
+  background: hsl(var(--primary));
+  border-radius: 9999px;
+  transition: inline-size 0.25s ease;
+}
+
+progress.truthlens-progress::-moz-progress-bar {
+  background: hsl(var(--primary));
+  border-radius: 9999px;
+  transition: inline-size 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.truthlens-progress::-webkit-progress-value {
+    transition: none;
+  }
+  progress.truthlens-progress::-moz-progress-bar {
+    transition: none;
+  }
+}
+

@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:truthlens_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+truthlens:
+  security:
+    jwt:
+      secret: dGVzdC1zZWNyZXQta2V5LWZvci1qd3QtdG9rZW4tc2lnbmluZy1hdC1sZWFzdC0zMi1ieXRlcw==
+      access-expiration-ms: 900000
+      refresh-expiration-ms: 604800000
+  rate-limit:
+    redis-enabled: false
+  pipeline:
+    http-retry-base-delay-ms: 10

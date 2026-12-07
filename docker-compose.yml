@@ -1,0 +1,110 @@
+name: truthlens-ai
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: truthlens-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-truthlens}
+      POSTGRES_USER: ${DB_USERNAME:-truthlens_app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in your local .env before starting TruthLens}
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - truthlens_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-truthlens_app} -d ${DB_NAME:-truthlens}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: truthlens-redis
+    ports:
+      - "${REDIS_PORT:-6380}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: truthlens-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-default}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-truthlens}
+      DB_USERNAME: ${DB_USERNAME:-truthlens_app}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in your local .env before starting TruthLens}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_ENABLED: "true"
+      JWT_SECRET: ${JWT_SECRET:?Set a unique JWT_SECRET in your local .env before starting TruthLens}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3001}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      AI_FALLBACK_ENABLED: ${AI_FALLBACK_ENABLED:-false}
+      AI_FALLBACK_PROVIDER: ${AI_FALLBACK_PROVIDER:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      GROQ_BASE_URL: ${GROQ_BASE_URL:-https://api.groq.com/openai/v1}
+      GROQ_QUOTA_RPM: ${GROQ_QUOTA_RPM:-30}
+      GROQ_QUOTA_RPD: ${GROQ_QUOTA_RPD:-1000}
+      GROQ_QUOTA_TPM: ${GROQ_QUOTA_TPM:-8000}
+      GROQ_QUOTA_TPD: ${GROQ_QUOTA_TPD:-200000}
+      GROQ_QUOTA_MARGIN_PERCENT: ${GROQ_QUOTA_MARGIN_PERCENT:-10}
+      GROQ_COMPLETION_TOKENS: ${GROQ_COMPLETION_TOKENS:-2048}
+      GROQ_ASSESSMENT_COMPLETION_TOKENS: ${GROQ_ASSESSMENT_COMPLETION_TOKENS:-3072}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+      GOOGLE_FACT_CHECK_API_KEY: ${GOOGLE_FACT_CHECK_API_KEY:-}
+      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-tavily}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-${SEARCH_API_KEY:-}}
+      SEARCH_API_KEY: ${SEARCH_API_KEY:-}
+      TRUTHLENS_WORKER_CONCURRENCY: ${TRUTHLENS_WORKER_CONCURRENCY:-2}
+      TRUTHLENS_HTTP_MAX_RETRIES: ${TRUTHLENS_HTTP_MAX_RETRIES:-2}
+      TRUTHLENS_HTTP_RETRY_BASE_DELAY_MS: ${TRUTHLENS_HTTP_RETRY_BASE_DELAY_MS:-500}
+    ports:
+      - "${BACKEND_PORT:-8081}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/api/v1/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+    container_name: truthlens-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3001}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  truthlens_pg_data:
+

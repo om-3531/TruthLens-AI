@@ -1,0 +1,63 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+src/main/resources/config.properties
+**/application-local.yml
+**/application-secrets.yml
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.github/java-upgrade/
+
+# Java / Maven
+target/
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.jar
+*.war
+*.ear
+*.class
+hs_err_pid*
+dependency-reduced-pom.xml
+/lib/
+
+# Node / Frontend / Extension
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+browser-extension/dist/
+*.tsbuildinfo
+
+# Python / Evaluation
+__pycache__/
+*.py[cod]
+.venv/
+evaluation/datasets/*.tsv
+evaluation/datasets/*.jsonl
+evaluation/datasets/*.csv
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+*.log
+/runtime-build-temp/
+/runtime-p0-fix/
+/marathi-ocr-test-model.tmp
+/phase4-test-fixtures/
+

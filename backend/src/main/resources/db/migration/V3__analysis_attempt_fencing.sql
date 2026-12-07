@@ -1,0 +1,1 @@
+ALTER TABLE analyses ADD COLUMN IF NOT EXISTS active_attempt_id VARCHAR(36);

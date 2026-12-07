@@ -1,0 +1,5 @@
+ALTER TABLE analyses ADD COLUMN IF NOT EXISTS original_filename VARCHAR(180);
+ALTER TABLE analyses ADD COLUMN IF NOT EXISTS input_language VARCHAR(10);
+ALTER TABLE analyses ADD COLUMN IF NOT EXISTS extracted_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE analyses ADD COLUMN IF NOT EXISTS extraction_warnings TEXT;
+ALTER TABLE analyses ADD COLUMN IF NOT EXISTS extraction_page_references TEXT;
