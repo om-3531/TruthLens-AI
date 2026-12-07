@@ -3,7 +3,7 @@
 ## 2026-12-07 — Portfolio release preparation
 
 - Rewrote the README for the experimental portfolio scope and captured a real, unauthenticated login screenshot. Verified four healthy services, migration V10 and the persisted supported and contradicted reports without new AI calls.
-- Expanded credential/database ignore rules and corrected the root library ignore rule to preserve frontend source. The owner confirmed rotation of historical legacy credentials. Git was initialized without prior repository history; publication is pending verified creation and push.
+- Expanded credential/database ignore rules and corrected the root library ignore rule to preserve frontend source. The owner confirmed rotation of historical legacy credentials. Git was initialized without prior repository history; the initial release was pushed to the public `om-3531/TruthLens-AI` repository.
 
 ## 2026-12-07 — Admission scheduling and evidence mitigation
 - Store original quota estimates (V10), combine known admission deadlines, avoid double-counting the successful response's own reservation and reduce scheduler polling to five seconds. Full backend suite passed 66 tests and isolated PostgreSQL selection passed 18 before the later evidence change.
